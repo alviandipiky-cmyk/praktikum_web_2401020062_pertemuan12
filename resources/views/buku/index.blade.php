@@ -1,68 +1,67 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Data Buku</title>
+    <meta charset="UTF-8">
+    <title>Daftar Buku</title>
 </head>
 <body>
 
-    <h2>Daftar Buku</h2>
+    <h1>Daftar Buku</h1>
+
     <p>
-    Selamat datang, {{ Auth::user()->name }}!
-</p>
+        Masuk sebagai {{ auth()->user()->name }}
+        ({{ auth()->user()->role }})
+    </p>
 
-<form action="{{ route('logout') }}" method="POST">
-    @csrf
-    <button type="submit">Logout</button>
-</form>
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit">Keluar</button>
+    </form>
 
-    @if(session('success'))
-        <p style="color: green;">
-            {{ session('success') }}
+    @can('kelola-buku')
+        <p>
+            <a href="{{ route('buku.create') }}">Tambah Buku</a>
         </p>
+    @endcan
+
+    @if (session('status'))
+        <p>{{ session('status') }}</p>
     @endif
 
-    <a href="{{ route('buku.create') }}">+ Tambah Buku</a>
-
-    <br><br>
-
-    <table border="1" cellpadding="10" cellspacing="0">
+    <table border="1">
         <tr>
-            <th>No</th>
-            <th>Kode Buku</th>
-            <th>Judul Buku</th>
+            <th>Kode</th>
+            <th>Judul</th>
             <th>Kategori</th>
-            <th>Aksi</th>
+
+            @can('kelola-buku')
+                <th>Aksi</th>
+            @endcan
         </tr>
 
-        @forelse($bukus as $buku)
+        @foreach ($bukus as $buku)
             <tr>
-                <td>{{ $loop->iteration }}</td>
                 <td>{{ $buku->kode }}</td>
                 <td>{{ $buku->judul }}</td>
                 <td>{{ $buku->kategori->nama }}</td>
-                <td>
-                    <a href="{{ route('buku.edit', $buku->id) }}">
-                        Edit
-                    </a>
 
-                    <form action="{{ route('buku.destroy', $buku->id) }}"
-                          method="POST"
-                          style="display:inline;">
-                        @csrf
-                        @method('DELETE')
+                @can('kelola-buku')
+                    <td>
+                        <a href="{{ route('buku.edit', $buku) }}">
+                            Ubah
+                        </a>
 
-                        <button type="submit"
-                            onclick="return confirm('Yakin ingin menghapus data ini?')">
-                            Hapus
-                        </button>
-                    </form>
-                </td>
+                        <form method="POST"
+                              action="{{ route('buku.destroy', $buku) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Hapus</button>
+                        </form>
+                    </td>
+                @endcan
             </tr>
-        @empty
-            <tr>
-                <td colspan="5">Belum ada data buku.</td>
-            </tr>
-        @endforelse
+        @endforeach
     </table>
 
 </body>
