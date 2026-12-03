@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Wireframe Katalog Buku</title>
+</head>
+<body>
+
+    <h1>Katalog Buku Laboratorium</h1>
+
+    <p>Nama: Piky Al Piandi</p>
+    <p>NIM: 2401020062</p>
+
+    <h3>Pencarian Buku</h3>
+
+    <form action="/buku" method="GET">
+
+        <label>Cari Judul Buku:</label>
+        <input type="text" name="cari"
+               placeholder="Masukkan judul buku">
+
+        <br><br>
+
+        <label>Filter Kategori:</label>
+
+        <select name="kategori_id">
+            <option value="">Semua Kategori</option>
+            <option value="1">Pemrograman</option>
+            <option value="2">Basis Data</option>
+        </select>
+
+        <button type="submit">Cari</button>
+
+    </form>
+
+    <h3>Daftar Buku</h3>
+
+    <table border="1">
+        <tr>
+            <th>Kode</th>
+            <th>Judul Buku</th>
+            <th>Kategori</th>
+        </tr>
+
+        <tr>
+            <td>BK002</td>
+            <td>Belajar Laravel</td>
+            <td>Pemrograman</td>
+        </tr>
+    </table>
+
+</body>
+</html>

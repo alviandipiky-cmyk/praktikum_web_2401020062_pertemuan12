@@ -1,0 +1,68 @@
+# RANCANGAN PRAKTIKUM 13
+## PERENCANAAN PRAKTIK APLIKASI TERINTEGRASI
+
+Nama: Piky Al Piandi  
+NIM: 2401020062  
+Program Studi: Teknik Informatika
+
+### 1. Alur MVC
+
+1. Admin atau Pembaca membuka halaman /buku.
+2. Pengguna memasukkan kata kunci, misalnya Laravel.
+3. Sistem mengirim permintaan GET /buku?cari=Laravel.
+4. BukuController@index menerima permintaan pencarian.
+5. Model Buku mencari data buku berdasarkan judul.
+6. Data hasil pencarian dikirim ke halaman index.blade.php.
+7. Halaman menampilkan hasil pencarian, yaitu BK002 dengan judul Belajar Laravel.
+
+### 2. Rancangan Skema Database
+
+Tabel users:
+- id
+- name
+- email
+- password
+- role
+
+Tabel kategoris:
+- id
+- nama
+
+Tabel bukus:
+- id
+- kode
+- judul
+- kategori_id
+
+Relasi: Satu kategori dapat memiliki banyak buku. Setiap buku memiliki satu kategori melalui kategori_id.
+
+### 3. Backlog Praktikum 14
+
+1. Membuat validasi pencarian maksimal 100 karakter dan validasi kategori.
+2. Menambahkan fitur pencarian dan filter kategori pada BukuController.
+3. Menambahkan form pencarian dan pilihan kategori pada halaman daftar buku.
+4. Melakukan pengujian fitur pencarian, filter kategori, dan hak akses Admin serta Pembaca.
+5. Melakukan commit perubahan ke GitHub dan menyusun laporan.
+
+### 4. Kriteria Penerimaan
+
+1. Jika pengguna mencari Laravel, sistem menampilkan buku BK002.
+2. Jika pengguna memilih kategori Pemrograman, sistem menampilkan buku BK001 dan BK002 sesuai contoh modul.
+3. Jika kolom pencarian kosong, sistem menampilkan seluruh data buku.
+4. Jika Pembaca membuka halaman tambah buku, sistem menampilkan 403 Forbidden.
+5. Jika Admin membuka halaman daftar buku, Admin dapat menggunakan fitur tambah, ubah, dan hapus buku.
+
+### 5. Repository
+
+Repository Praktikum 12 yang dilanjutkan:
+
+https://github.com/alviandipiky-cmyk/praktikum_web_2401020062_pertemuan12
+
+### 6. Catatan Konsultasi dan Revisi
+
+Hasil konsultasi dengan dosen:
+[Isi setelah konsultasi]
+
+Revisi rancangan:
+[Isi perubahan rancangan setelah konsultasi]
+
