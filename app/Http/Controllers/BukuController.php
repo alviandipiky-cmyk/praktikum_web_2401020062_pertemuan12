@@ -1,19 +1,40 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Contracts\View\View;
 
 class BukuController extends Controller
 {
-    public function index()
+    public function index(Request $request): View
     {
-        $bukus = Buku::with('kategori')->latest()->get();
+        $filter = $request->validate([
+            'cari' => ['nullable', 'string', 'max:100'],
+            'kategori_id' => ['nullable', 'integer', 'exists:kategoris,id'],
+        ]);
 
-        return view('buku.index', compact('bukus'));
+        $cari = trim((string) ($filter['cari'] ?? ''));
+        $kategoriId = $filter['kategori_id'] ?? null;
+
+        $kategoris = Kategori::orderBy('nama')->get();
+
+        $bukus = Buku::with('kategori')
+            ->when($cari !== '', fn ($q) =>
+                $q->where('judul', 'like', '%'.$cari.'%'))
+            ->when($kategoriId, fn ($q, $id) =>
+                $q->where('kategori_id', $id))
+            ->orderBy('kode')
+            ->get();
+
+        return view('buku.index', compact(
+            'bukus',
+            'kategoris',
+            'cari',
+            'kategoriId'
+        ));
     }
 
     public function create()

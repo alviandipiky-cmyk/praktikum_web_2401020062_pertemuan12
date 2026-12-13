@@ -8,16 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('kategoris', function (Blueprint $table) {
-            $table->string('nama')->unique()->after('id');
-        });
+        // Kolom nama sudah dibuat pada migrasi create_kategoris_table.
     }
 
     public function down(): void
     {
-        Schema::table('kategoris', function (Blueprint $table) {
-            $table->dropUnique(['nama']);
-            $table->dropColumn('nama');
-        });
+        // Tidak perlu menghapus kolom nama karena dimiliki
+        // oleh migrasi create_kategoris_table.
     }
 };
