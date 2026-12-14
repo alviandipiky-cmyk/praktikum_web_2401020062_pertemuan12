@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
@@ -50,6 +51,8 @@ class BukuController extends Controller
             'kode' => 'required|string|max:10|unique:bukus,kode',
             'judul' => 'required|string|max:255',
             'kategori_id' => 'required|exists:kategoris,id',
+        ], [
+            'kode.unique' => 'Kode buku sudah terdaftar. Silakan gunakan kode buku lain.',
         ]);
 
         Buku::create($request->all());
@@ -76,6 +79,8 @@ class BukuController extends Controller
             ],
             'judul' => 'required|string|max:255',
             'kategori_id' => 'required|exists:kategoris,id',
+        ], [
+            'kode.unique' => 'Kode buku sudah terdaftar. Silakan gunakan kode buku lain.',
         ]);
 
         $buku->update($request->all());
